@@ -1,4 +1,4 @@
-# 上传项目到 GitHub（首次运行需浏览器登录 GitHub）
+﻿# 上传项目到 GitHub（首次运行需浏览器登录 GitHub）
 
 $ErrorActionPreference = "Stop"
 $projectPath = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -22,7 +22,8 @@ git branch -M main
 
 Write-Host "==> 创建 GitHub 仓库并推送..."
 $repoName = "ai-live-script-generator"
-$existing = gh repo view $repoName 2>$null
+$description = "AI直播内容助手 - Streamlit Demo"
+gh repo view $repoName 2>$null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "仓库已存在，直接推送..."
     git remote remove origin 2>$null
@@ -30,12 +31,7 @@ if ($LASTEXITCODE -eq 0) {
     git remote add origin "https://github.com/$username/$repoName.git"
     git push -u origin main
 } else {
-    gh repo create $repoName `
-        --public `
-        --source=. `
-        --remote=origin `
-        --push `
-        --description "AI直播内容助手 - Streamlit Demo（话术生成/复盘报告/高光剪辑）"
+    gh repo create $repoName --public --source=. --remote=origin --push --description $description
 }
 
 $username = gh api user -q .login

@@ -75,3 +75,29 @@ streamlit run app.py
 - 促单话术（紧迫感 + 信任背书 + 行动指令）
 - 互动技巧（引导点赞评论）
 - 收尾话术（回顾 + 下场预告 + 感谢）
+
+## 部署到 Gitee
+
+### 1. 上传代码
+
+1. 在 [Gitee 私人令牌](https://gitee.com/profile/personal_access_tokens) 创建令牌（需 `projects` 权限）
+2. 在项目目录执行：
+
+```powershell
+$env:GITEE_TOKEN="你的令牌"
+.\upload-gitee.ps1
+```
+
+脚本会自动创建仓库 `ai-live-script-generator` 并推送代码。
+
+### 2. 生成在线 Demo 链接
+
+Gitee 代码仓库本身不提供 Streamlit 运行环境，需使用 **Gitee AI 应用引擎**（免费 CPU 部署）：
+
+1. 打开 [Gitee AI 应用引擎](https://ai.gitee.com/solutions/app-engine)
+2. 点击 **新建应用引擎**
+3. 选择 **Streamlit**，关联 Gitee 仓库 `你的用户名/ai-live-script-generator`
+4. 入口文件填写 `app.py`，确认 `requirements.txt` 已包含依赖
+5. 部署完成后获得公网链接，格式类似：`https://ai.gitee.com/app/你的用户名/应用名`
+
+在线 Demo 使用时，访客需在侧边栏自行填写 DeepSeek 或 OpenAI API Key。
